@@ -15,7 +15,7 @@ from nerfstudio.data.datamanagers.full_images_datamanager import FullImageDatama
 from nerfstudio.data.dataparsers.dnerf_dataparser import DNeRFDataParserConfig
 from nerfstudio.pipelines.base_pipeline import VanillaPipelineConfig
 
-# Import your custom model configuration
+# Import custom model configuration
 from method_template.deformable_model import DeformableSplatfactoModelConfig
 
 method_template = MethodSpecification(
@@ -45,7 +45,6 @@ method_template = MethodSpecification(
             ),
         ),
         
-        # ... [KEEP YOUR EXISTING OPTIMIZERS DICTIONARY HERE] ...
         optimizers={
             "means": {
                 "optimizer": AdamOptimizerConfig(lr=1.6e-4, eps=1e-15),
@@ -72,7 +71,7 @@ method_template = MethodSpecification(
                 "optimizer": AdamOptimizerConfig(lr=1e-3, eps=1e-15),
                 "scheduler": ExponentialDecaySchedulerConfig(lr_final=5e-5, max_steps=30000),
             },
-            # YOUR CUSTOM MLP OPTIMIZER
+            # CUSTOM MLP OPTIMIZER
             "deformation_field": {
                 "optimizer": AdamOptimizerConfig(lr=1e-4, eps=1e-15),
                 "scheduler": ExponentialDecaySchedulerConfig(lr_final=1e-5, max_steps=30000),
