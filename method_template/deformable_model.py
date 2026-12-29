@@ -26,13 +26,13 @@ class DeformableSplatfactoModel(SplatfactoModel):
 
     def populate_modules(self):
         super().populate_modules()
-        # Instantiate your custom MLP and put it on the active GPU
+        # Instantiate  custom MLP and put it on the active GPU
         self.deformation_field = DeformationField()
 
     def get_outputs(self, camera: Cameras) -> Dict[str, Union[torch.Tensor, List]]:
         """Overrides the forward pass to inject temporal deformations."""
         
-        # --- 1. INJECT DEFORMATION LOGIC HERE ---
+        # --- 1. DEFORMATION LOGIC EXISTS HERE ---
         if camera.times is None:
             time_val = torch.zeros((1, 1), device=self.device)
         else:
@@ -53,7 +53,6 @@ class DeformableSplatfactoModel(SplatfactoModel):
         deformed_quats = deformed_quats / deformed_quats.norm(dim=-1, keepdim=True)
         # ----------------------------------------
         
-        # ... [The rest of the original splatfacto code you pasted starts here] ...
         """Takes in a camera and returns a dictionary of outputs.
 
         Args:
@@ -73,7 +72,6 @@ class DeformableSplatfactoModel(SplatfactoModel):
         else:
             optimized_camera_to_world = camera.camera_to_worlds
 
-        # cropping (CRITICAL: use deformed_means to calculate crop boundaries)
         if self.crop_box is not None and not self.training:
             crop_ids = self.crop_box.within(deformed_means).squeeze()
             if crop_ids.sum() == 0:
@@ -277,7 +275,7 @@ class DeformableSplatfactoModel(SplatfactoModel):
         # Grab the standard Splatfacto parameter groups (means, scales, etc.)
         param_groups = super().get_param_groups()
         
-        # Add your newly created Deformation Field parameters
+        # Adding newly created Deformation Field parameters
         param_groups["deformation_field"] = list(self.deformation_field.parameters())
         
         return param_groups
