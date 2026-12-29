@@ -18,7 +18,7 @@ from nerfstudio.data.datamanagers.base_datamanager import (
 class TemplateDataManagerConfig(VanillaDataManagerConfig):
     """Template DataManager Config
 
-    Add your custom datamanager config parameters here.
+    Custom datamanager config parameters go here.
     """
 
     _target: Type = field(default_factory=lambda: TemplateDataManager)

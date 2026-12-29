@@ -1,3 +1,6 @@
+# Adapted from Nerfstudio's splatfacto.py (Apache-2.0).
+# Added here: the deformation step in get_outputs, whose results replace the original
+# means, scales and quats on the lines marked SWAPPED, and the network's parameter group.
 import torch
 from dataclasses import dataclass, field
 from typing import Dict, Type, Union, List
@@ -26,13 +29,13 @@ class DeformableSplatfactoModel(SplatfactoModel):
 
     def populate_modules(self):
         super().populate_modules()
-        # Instantiate  custom MLP and put it on the active GPU
+        # Instantiate the deformation MLP
         self.deformation_field = DeformationField()
 
     def get_outputs(self, camera: Cameras) -> Dict[str, Union[torch.Tensor, List]]:
         """Overrides the forward pass to inject temporal deformations."""
         
-        # --- 1. DEFORMATION LOGIC EXISTS HERE ---
+        # --- Deform the Gaussians for this timestamp ---
         if camera.times is None:
             time_val = torch.zeros((1, 1), device=self.device)
         else:
@@ -95,8 +98,6 @@ class DeformableSplatfactoModel(SplatfactoModel):
             features_rest_crop = self.features_rest
             scales_crop = deformed_scales                    # SWAPPED
             quats_crop = deformed_quats                      # SWAPPED
-
-        colors_crop = torch.cat((features_dc_crop[:, None, :], features_rest_crop), dim=1)
 
         colors_crop = torch.cat((features_dc_crop[:, None, :], features_rest_crop), dim=1)
 
@@ -279,5 +280,3 @@ class DeformableSplatfactoModel(SplatfactoModel):
         param_groups["deformation_field"] = list(self.deformation_field.parameters())
         
         return param_groups
-
-        return outputs

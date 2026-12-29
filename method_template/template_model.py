@@ -14,7 +14,7 @@ from nerfstudio.models.base_model import Model, ModelConfig  # for custom Model
 class TemplateModelConfig(NerfactoModelConfig):
     """Template Model Configuration.
 
-    Add your custom model config parameters here.
+    Custom model config parameters go here.
     """
 
     _target: Type = field(default_factory=lambda: TemplateModel)
