@@ -30,5 +30,4 @@ class TemplateNerfField(NerfactoField):
     ) -> None:
         super().__init__(aabb=aabb, num_images=num_images)
 
-    # TODO: Override any potential methods to implement your own field.
-    # or subclass from base Field and define all mandatory methods.
+
